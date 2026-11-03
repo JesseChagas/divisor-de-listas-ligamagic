@@ -1,4 +1,54 @@
-# Divisor de Listas — LigaMagic
+# LigaMagic List Splitter (Divisor de Listas)
+
+> 🇧🇷 **Documentação em português abaixo / Portuguese documentation below.**
+
+An independent **Chrome / Microsoft Edge extension** that helps groups organize shared Magic: The Gathering purchases from LigaMagic-based stores. It reads the shopping cart, assigns cards to each participant, splits shipping, and exports the result. All data stays **local in the browser**.
+
+**Live page:** https://jessechagas.github.io/divisor-de-listas-ligamagic/
+
+## Technical overview
+
+This project is a practical exercise in **web scraping and data processing**, built with JavaScript and no external backend:
+
+- **HTTP requests + HTML parsing**: fetches store and product pages and extracts card names, prices, stock signals and product links with heuristic rules (the site structure can change, so selectors and matching rules are kept isolated from the UI).
+- **Polite, rate-limited crawling**: configurable interval between requests (12 s by default), pause/resume, and an immediate stop on HTTP 403 or bot challenges. The tool does not try to bypass protections.
+- **Name matching**: a Scryfall fallback helps match Portuguese printed card names.
+- **Cart reconciliation**: compares cart contents against each participant's list and reports discrepancies in quantity and price.
+- **Shipping split**: equal, proportional to value, or proportional to quantity.
+- **Exports**: XLSX, CSV, image and PDF.
+- **Local-first storage**: history and list backups kept in the browser; no data is sent to a server owned by the project.
+- **Tests and docs**: Node.js tests in `tests/`, plus `CHANGELOG.md`, `CONTRIBUTING.md` and `SECURITY.md`. MIT license.
+
+### Main modules
+
+| File | Role |
+|---|---|
+| `store-search.js` | Store search and product-page parsing (beta) |
+| `reader.js` / `content.js` | Reading the cart and page content |
+| `core.js` | Core logic for list splitting and reconciliation |
+| `freight-simulator.js` | Shipping split rules |
+| `xlsx.js`, `share-pdf.js`, `share-image.js` | Exports |
+| `cart-transfer.js` | Cart transfer between devices |
+| `background.js`, `panel.js`, `panel.html` | Extension background logic and UI |
+
+### Quick start
+
+1. Download the ZIP from **Releases** (or **Code → Download ZIP**) and extract it.
+2. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder that contains `manifest.json`.
+4. Open a LigaMagic cart page and click the extension icon.
+
+### Limitations
+
+Store search is **experimental (beta)** and works only with LigaMagic-based stores. Results are heuristic: always confirm name, edition, language, condition, price and stock on the store page. The extension does not add items to the cart or complete purchases.
+
+This is an independent project with no affiliation with, or endorsement by, LigaMagic or its partner stores.
+
+---
+
+# 🇧🇷 Documentação em português
+
+## Divisor de Listas — LigaMagic
 
 **Extensão independente para Chrome e Microsoft Edge** que ajuda a organizar compras compartilhadas de Magic: The Gathering. Interface em português (Brasil), com dados locais no navegador.
 
